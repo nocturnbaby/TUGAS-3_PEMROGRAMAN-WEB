@@ -1,0 +1,76 @@
+<script type="text/x-template" id="tpl-do-tracking">
+  <div class="tracking">
+
+    <h2>Tracking DO</h2>
+
+    <!-- Search -->
+    <div class="input-row">
+      <input v-model="query" placeholder="Cari nomor DO / NIM">
+      <button @click="clearSearch">Reset</button>
+      <button @click="openAddDO">Tambah DO</button>
+    </div>
+
+    <!-- TABLE -->
+    <table>
+      <thead>
+        <tr>
+          <th>Nomor DO</th>
+          <th>NIM</th>
+          <th>Nama</th>
+          <th>Ekspedisi</th>
+          <th>Tanggal</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr v-for="d in filteredDos" :key="d.nomor">
+          <td>{{ d.nomor }}</td>
+          <td>{{ d.nim }}</td>
+          <td>{{ d.nama }}</td>
+          <td>{{ d.ekspedisi }}</td>
+          <td>{{ d.tanggal }}</td>
+          <td>Rp {{ formatCurrency(d.total) }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- MODAL ADD DO -->
+    <app-modal v-if="showAdd" @close="showAdd=false">
+      <h3>Tambah DO Baru</h3>
+
+      <div class="input-row">
+        <input v-model="newDO.nim" placeholder="NIM">
+        <input v-model="newDO.nama" placeholder="Nama">
+      </div>
+
+      <div class="input-row">
+        <select v-model="newDO.paket" @change="onPaketChange">
+          <option disabled value="">Pilih Paket</option>
+          <option v-for="p in paketList" :value="p.kode">
+            {{ p.nama }} (Rp {{ formatCurrency(p.harga) }})
+          </option>
+        </select>
+
+        <select v-model="newDO.ekspedisi">
+          <option>JNE Regular</option>
+          <option>JNE YES</option>
+          <option>TIKI</option>
+        </select>
+      </div>
+
+      <div class="input-row">
+        <input type="date" v-model="newDO.tanggal">
+      </div>
+
+      <div class="input-row">
+        <strong>Total: Rp {{ formatCurrency(newDO.total) }}</strong>
+      </div>
+
+      <button @click="addDO">Simpan</button>
+      <button @click="showAdd=false">Batal</button>
+
+    </app-modal>
+
+  </div>
+</script>

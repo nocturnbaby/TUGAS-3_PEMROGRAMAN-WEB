@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Tugas 3 VueJS UT</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
+</head>
+
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <h1>SITTA – Pemesanan Bahan Ajar</h1>
+    <nav class="tabs">
+      <button :class="{active:tab==='stok'}" @click="tab='stok'">Stok</button>
+      <button :class="{active:tab==='tracking'}" @click="tab='tracking'">Tracking DO</button>
+      <button :class="{active:tab==='order'}" @click="tab='order'">Order Paket</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <section v-if="tab==='stok'">
+      <ba-stock-table></ba-stock-table>
+    </section>
+
+    <section v-if="tab==='tracking'">
+      <do-tracking></do-tracking>
+    </section>
+
+    <section v-if="tab==='order'">
+      <order-form></order-form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small>Keshia Nathania.S_048426045</small>
+  </footer>
+
+</div>
+
+<script>
+async function loadTemplates() {
+  const files = [
+    "templates/stock-table.html",
+    "templates/status-badge.html",
+    "templates/app-modal.html",
+    "templates/do-tracking.html",
+    "templates/order-form.html"
+  ];
+
+  for (let f of files) {
+    const res = await fetch(f);
+    const text = await res.text();
+    const div = document.createElement("div");
+    div.innerHTML = text;
+    document.body.appendChild(div);
+  }
+}
+
+async function loadScripts() {
+  const scripts = [
+    "js/services/api.js",
+    "js/components/status-badge.js",
+    "js/components/app-modal.js",
+    "js/components/stock-table.js",
+    "js/components/do-tracking.js",
+    "js/components/order-form.js"
+  ];
+
+  for (let src of scripts) {
+    const s = document.createElement("script");
+    s.src = src;
+    document.body.appendChild(s);
+    await new Promise(resolve => s.onload = resolve);
+  }
+}
+
+(async function () {
+  await loadTemplates();
+  await loadScripts();
+
+  new Vue({
+    el: "#app",
+    data: {
+      tab: "stok"
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<script type="text/x-template" id="tpl-order-form">
+<div>
+    <h2>Order Form Paket</h2>
+
+    <div class="input-row">
+        <input v-model="paket.kode" placeholder="Kode Paket">
+        <input v-model="paket.nama" placeholder="Nama Paket">
+    </div>
+
+    <div class="input-row">
+        <input v-model.number="paket.harga" placeholder="Harga">
+        <input v-model="paket.konten" placeholder="Konten (kode kode mk, koma)">
+    </div>
+
+    <button @click="addPaket">Tambah</button>
+
+    <table v-if="paketList.length" style="margin-top:12px">
+        <thead>
+            <tr>
+                <th>Kode</th>
+                <th>Nama Paket</th>
+                <th>Harga</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr v-for="p in paketList" :key="p.kode">
+                <td>{{ p.kode }}</td>
+                <td>{{ p.nama }}</td>
+                <td>Rp {{ formatCurrency(p.harga) }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</script>

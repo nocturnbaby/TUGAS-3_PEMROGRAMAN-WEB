@@ -1,0 +1,90 @@
+<script type="text/x-template" id="tpl-stock-table">
+<div class="stock">
+    <h2>Stok Bahan Ajar</h2>
+
+    <div class="input-row">
+        <label class="small">UPBJJ:</label>
+        <select v-model="filterUpbjj">
+            <option value="">Semua</option>
+            <option v-for="u in upbjjList" :value="u">{{ u }}</option>
+        </select>
+
+        <label class="small">Kategori:</label>
+        <select v-model="filterKategori">
+            <option value="">Semua</option>
+            <option v-for="k in kategoriList" :value="k">{{ k }}</option>
+        </select>
+
+        <label class="small">Filter:</label>
+        <select v-model="specialFilter">
+            <option value="">Semua</option>
+            <option value="belowSafety">Stok &lt; Safety</option>
+            <option value="zero">Stok = 0</option>
+        </select>
+
+        <button @click="resetFilter">Reset</button>
+        <button @click="showModal = true; editMode = false">Tambah</button>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th @click="sortBy('kode')">Kode - Judul</th>
+                <th @click="sortBy('kategori')">Kategori</th>
+                <th @click="sortBy('upbjj')">UPBJJ</th>
+                <th>Rak</th>
+                <th @click="sortBy('harga')">Harga</th>
+                <th @click="sortBy('qty')">Qty</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr v-for="item in filteredSortedData" :key="item.kode">
+                <td>{{ item.kode }} - {{ item.judul }}</td>
+                <td>{{ item.kategori }}</td>
+                <td>{{ item.upbjj }}</td>
+                <td>{{ item.lokasiRak }}</td>
+                <td>Rp {{ formatCurrency(item.harga) }}</td>
+                <td>{{ item.qty }}</td>
+                <td>
+                    <status-badge :qty="item.qty" :safety="item.safety"
+                                  @mouseenter.native="showPreview(item)">
+                    </status-badge>
+                </td>
+                <td>
+                    <button @click="openEdit(item)">Edit</button>
+                    <button @click="confirmDelete(item)">Hapus</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- MODAL -->
+    <app-modal v-if="showModal" @close="closeModal">
+        <h3 v-if="editMode">Edit Bahan Ajar</h3>
+        <h3 v-else>Tambah Bahan Ajar</h3>
+
+        <div class="input-row">
+            <input v-model="form.kode" placeholder="Kode">
+            <input v-model="form.judul" placeholder="Judul">
+        </div>
+
+        <div class="input-row">
+            <input v-model="form.kategori" placeholder="Kategori">
+            <input v-model="form.upbjj" placeholder="UPBJJ">
+        </div>
+
+        <div class="input-row">
+            <input v-model="form.lokasiRak" placeholder="Rak">
+            <input v-model.number="form.harga" placeholder="Harga">
+            <input v-model.number="form.qty" placeholder="Qty">
+            <input v-model.number="form.safety" placeholder="Safety">
+        </div>
+
+        <button @click="saveForm">Simpan</button>
+        <button @click="closeModal">Batal</button>
+    </app-modal>
+</div>
+</script>

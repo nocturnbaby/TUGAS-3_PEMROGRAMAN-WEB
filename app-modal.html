@@ -1,0 +1,7 @@
+<script type="text/x-template" id="tpl-app-modal">
+<div class="modal-backdrop" @click.self="$emit('close')">
+    <div class="modal">
+        <slot></slot>
+    </div>
+</div>
+</script>
